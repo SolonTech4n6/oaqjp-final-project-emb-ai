@@ -2,10 +2,11 @@
 This is the emotion detector
 """
 import requests
-from flask import flask
+from flask import Flask
 
-emotion_detector = Flask("Emotion Detector")
-@emotion_detector.route('/')
+emotion = Flask("Emotion Detector")
+
+@emotion.route('/')
 def emotion_detector(text_to_analyze: str) -> dict:
     """This is the function"""
     url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
@@ -21,5 +22,5 @@ def emotion_detector(text_to_analyze: str) -> dict:
     print(response.json())
     return response.json()
     
-if name=="main""
-    emotion_detector.run()
+if name == "main":
+    emotion.run(debug=true)
