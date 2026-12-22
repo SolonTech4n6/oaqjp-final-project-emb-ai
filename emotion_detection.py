@@ -2,9 +2,6 @@
 This is the emotion detector web app.
 """
 import requests
-from flask import Flask, request
-
-app = Flask(__name__)
 
 def extract_emotions(response_dict):
     """Extract emotion scores and find the dominant emotion"""
@@ -19,10 +16,9 @@ def extract_emotions(response_dict):
         "dominant_emotion": dominant_emotion
     }
 
-@app.route('/')
-def emotion_detector():
+def emotion_detector(text_to_analyze):
     """This is the function"""
-    text_to_analyze = request.args.get('textToAnalyze', '').strip()   
+    text_to_analyze = text_to_analyze.strip()   
     
     url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
     headers = {
@@ -38,7 +34,5 @@ def emotion_detector():
     result = extract_emotions(formatted_response)
     return result
     
-
-
 if __name__ == "__main__":
-    app.run(debug=True)
+    emotion_detector(text_to_analyze)
