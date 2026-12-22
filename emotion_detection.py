@@ -8,17 +8,16 @@ app = Flask(__name__)
 
 def extract_emotions(response_dict):
     """Extract emotion scores and find the dominant emotion"""
-    emotions = response_dict['emotionsPredictions'][0]['emotion']
+    emotions = response_dict['emotionPredictions'][0]['emotion']
     dominant_emotion = max(emotions, key=emotions.get)
     return {
-        'anger': anger_score,
-        'disgust': disgust_score,
-        'fear': fear_score,
-        'joy': joy_score,
-        'sadness': sadness_score,
-        'dominant_emotion': dominant_emotion
+        "anger": emotions['anger'],
+        "disgust": emotions['disgust'],
+        "fear": emotions['fear'],
+        "joy": emotions['joy'],
+        "sadness": emotions['sadness'],
+        "dominant_emotion": dominant_emotion
     }
-
 
 @app.route('/')
 def emotion_detector():
