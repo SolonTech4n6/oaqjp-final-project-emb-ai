@@ -1,14 +1,16 @@
 """
-This is the emotion detector
+This is the emotion detector web app.
 """
 import requests
-from flask import Flask
+from flask import Flask, request
 
-emotion = Flask("Emotion Detector")
+app = Flask(__name__)
 
-@emotion.route('/')
-def emotion_detector(text_to_analyze: str) -> dict:
+@app.route('/')
+def emotion_detector():
     """This is the function"""
+    text_to_analyze = request.args.get('textToAnalyze', '').strip()   
+    
     url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
     headers = {
        "accept": "application/json",
@@ -19,8 +21,7 @@ def emotion_detector(text_to_analyze: str) -> dict:
         "raw_document": {"text": text_to_analyze} 
         }
     response = requests.post(url, headers=headers, json=input_json)
-    print(response.json())
     return response.json()
     
-if name == "main":
-    emotion.run(debug=true)
+if __name__ == "__main__":
+    app.run(debug=True)
