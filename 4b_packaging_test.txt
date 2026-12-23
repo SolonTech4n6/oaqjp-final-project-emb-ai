@@ -1,0 +1,7 @@
+theia@theiadocker-matthewspick:/home/project$ python3 
+Python 3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from final_project import emotion_detection
+>>> emotion_detection.emotion_detector("I hate working long hours.")
+{'anger': 0.64999825, 'disgust': 0.03349073, 'fear': 0.05567236, 'joy': 0.008661813, 'sadness': 0.19678932, 'dominant_emotion': 'anger'}
+>>> 
