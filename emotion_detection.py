@@ -32,7 +32,7 @@ def emotion_detector(text_to_analyze):
     response = requests.post(url, headers=headers, json=input_json)
     formatted_response = response.json()
     result = extract_emotions(formatted_response)
-    return formatted_response
+    return result
     
 if __name__ == "__main__":
     emotion_detector(text_to_analyze)
