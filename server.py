@@ -3,10 +3,10 @@ from emotion_detection import emotion_detector
 
 app = Flask(__name__)
 
-@app.route('/')
+@app.route("/")
 def render_index_page():
     """Render Homepage"""
-    return render_template(index.html)
+    return render_template("index.html")
 
 @app.route('/emotionDetector')
 def send_emotion():
