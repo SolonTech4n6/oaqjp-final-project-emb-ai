@@ -11,8 +11,8 @@ def render_index_page():
 @app.route('/emotionDetector')
 def send_emotion():
     """Analyze Text"""
-    text_to_analyze = request.args.get('textToAnalyze', '').strip()
-    response = emotion_detection('text_to_analyze')
+    text_to_analyze = request.args.get('textToAnalyze', '').strip();
+    response = emotion_detector(text_to_analyze)
 
     if response["dominant_emotion"] is None:
             return "Invalid text! Please try again!"
