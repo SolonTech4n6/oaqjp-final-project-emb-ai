@@ -1,0 +1,13 @@
+theia@theiadocker-matthewspick:/home/project/final_project$ pylint server.py 
+************* Module final_project.server
+server.py:3:0: E0401: Unable to import 'emotion_detection' (import-error)
+
+------------------------------------------------------------------
+Your code has been rated at 6.15/10 (previous run: 3.08/10, +3.08)
+
+theia@theiadocker-matthewspick:/home/project/final_project$ pylint server.py 
+
+-------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 6.15/10, +3.85)
+
+theia@theiadocker-matthewspick:/home/project/final_project$ 
