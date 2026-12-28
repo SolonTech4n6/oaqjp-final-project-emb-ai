@@ -1,7 +1,7 @@
 """ Unit Test Script"""
 import unittest
 
-from emotion_detection import emotion_detector
+from EmotionDetection.emotion_detection import emotion_detector
 class TestEmotionDetection(unittest.TestCase):
     def test_emotion_detector(self):
         test1 = emotion_detector("I am glad this happened")

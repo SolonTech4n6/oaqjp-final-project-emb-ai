@@ -1,6 +1,6 @@
 """ServerAppFile"""
 from flask import Flask, render_template, request
-from final_project.emotion_detection import emotion_detector
+from EmotionDetection.emotion_detection import emotion_detector
 
 app = Flask(__name__)
 
